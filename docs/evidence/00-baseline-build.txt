@@ -1,0 +1,6 @@
+packs: 5 public, 0 private built
+sigma: 26 ported, 23 not ported (docs/port-report.md)
+iocs:  124 swept on hosts, 82 not host-checkable
+yara:  7 rules
+artifacts: Custom.AOF.Hunt.yaml, Custom.ARTEXUltra.Triage.yaml, Custom.Stack.BYOVD.yaml, Custom.Stack.IOCSweep.yaml, Custom.Stack.LanDiscovery.yaml, Custom.Stack.MCPTunnel.yaml, Custom.Stack.PS4104.yaml, Custom.Stack.Sigma.yaml, Custom.Stack.WindowsPersistence.yaml, Custom.Stack.Yara.yaml
+suricata generated SIDs end at 9950220

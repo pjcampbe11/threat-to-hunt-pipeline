@@ -1,0 +1,73 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1180" height="590" viewBox="0 0 1180 590" role="img" aria-label="Generator prompt anatomy">
+  <title>Generator prompt anatomy</title>
+  <rect x="0" y="0" width="1180" height="590" fill="#ffffff"/>
+  <text x="24" y="34" font-family="Segoe UI, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="20" fill="#1f2933" font-weight="bold" text-anchor="start" xml:space="preserve">The generator prompt, section by section</text>
+  <text x="24" y="56" font-family="Segoe UI, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="13" fill="#52606d" font-weight="normal" text-anchor="start" xml:space="preserve">Only the header and two Suricata values change per threat. The rest is the contract the stack depends on.</text>
+  <rect x="40" y="86" width="300" height="30" rx="4" fill="#eef2f7" stroke="#7b8794" stroke-width="1.5"/>
+  <text x="52" y="106" font-family="Segoe UI, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="13" fill="#1f2933" font-weight="bold" text-anchor="start" xml:space="preserve">Prompt section</text>
+  <rect x="350" y="86" width="360" height="30" rx="4" fill="#eef2f7" stroke="#7b8794" stroke-width="1.5"/>
+  <text x="362" y="106" font-family="Segoe UI, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="13" fill="#1f2933" font-weight="bold" text-anchor="start" xml:space="preserve">What you do</text>
+  <rect x="720" y="86" width="420" height="30" rx="4" fill="#eef2f7" stroke="#7b8794" stroke-width="1.5"/>
+  <text x="732" y="106" font-family="Segoe UI, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="13" fill="#1f2933" font-weight="bold" text-anchor="start" xml:space="preserve">What checks the output</text>
+  <rect x="40" y="120" width="300" height="36" rx="4" fill="#ffffff" stroke="#d9e2ec" stroke-width="1"/>
+  <rect x="350" y="120" width="360" height="36" rx="4" fill="#ffffff" stroke="#d9e2ec" stroke-width="1"/>
+  <rect x="720" y="120" width="420" height="36" rx="4" fill="#ffffff" stroke="#d9e2ec" stroke-width="1"/>
+  <text x="52" y="144" font-family="Segoe UI, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="13" fill="#1f2933" font-weight="bold" text-anchor="start" xml:space="preserve">Header fields</text>
+  <text x="362" y="144" font-family="Segoe UI, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="13" fill="#1565c0" font-weight="bold" text-anchor="start" xml:space="preserve">Fill every {{placeholder}}</text>
+  <text x="732" y="144" font-family="Segoe UI, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="13" fill="#1f2933" font-weight="normal" text-anchor="start" xml:space="preserve">You, before running it</text>
+  <rect x="40" y="160" width="300" height="36" rx="4" fill="#fafbfc" stroke="#d9e2ec" stroke-width="1"/>
+  <rect x="350" y="160" width="360" height="36" rx="4" fill="#fafbfc" stroke="#d9e2ec" stroke-width="1"/>
+  <rect x="720" y="160" width="420" height="36" rx="4" fill="#fafbfc" stroke="#d9e2ec" stroke-width="1"/>
+  <text x="52" y="184" font-family="Segoe UI, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="13" fill="#1f2933" font-weight="bold" text-anchor="start" xml:space="preserve">Ground rules</text>
+  <text x="362" y="184" font-family="Segoe UI, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="13" fill="#1f2933" font-weight="normal" text-anchor="start" xml:space="preserve">Leave as is</text>
+  <text x="732" y="184" font-family="Segoe UI, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="13" fill="#1f2933" font-weight="normal" text-anchor="start" xml:space="preserve">G1 review: sources for every IOC</text>
+  <rect x="40" y="200" width="300" height="36" rx="4" fill="#ffffff" stroke="#d9e2ec" stroke-width="1"/>
+  <rect x="350" y="200" width="360" height="36" rx="4" fill="#ffffff" stroke="#d9e2ec" stroke-width="1"/>
+  <rect x="720" y="200" width="420" height="36" rx="4" fill="#ffffff" stroke="#d9e2ec" stroke-width="1"/>
+  <text x="52" y="224" font-family="Segoe UI, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="13" fill="#1f2933" font-weight="bold" text-anchor="start" xml:space="preserve">Repository layout</text>
+  <text x="362" y="224" font-family="Segoe UI, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="13" fill="#1f2933" font-weight="normal" text-anchor="start" xml:space="preserve">Leave as is (the repo contract)</text>
+  <text x="732" y="224" font-family="Segoe UI, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="13" fill="#1f2933" font-weight="normal" text-anchor="start" xml:space="preserve">sync_packs.py --new reads it</text>
+  <rect x="40" y="240" width="300" height="36" rx="4" fill="#fafbfc" stroke="#d9e2ec" stroke-width="1"/>
+  <rect x="350" y="240" width="360" height="36" rx="4" fill="#fafbfc" stroke="#d9e2ec" stroke-width="1"/>
+  <rect x="720" y="240" width="420" height="36" rx="4" fill="#fafbfc" stroke="#d9e2ec" stroke-width="1"/>
+  <text x="52" y="264" font-family="Segoe UI, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="13" fill="#1f2933" font-weight="bold" text-anchor="start" xml:space="preserve">iocs/iocs.csv</text>
+  <text x="362" y="264" font-family="Segoe UI, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="13" fill="#1f2933" font-weight="normal" text-anchor="start" xml:space="preserve">Leave as is</text>
+  <text x="732" y="264" font-family="Segoe UI, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="13" fill="#1f2933" font-weight="normal" text-anchor="start" xml:space="preserve">build.py IOC sweep + port report</text>
+  <rect x="40" y="280" width="300" height="36" rx="4" fill="#ffffff" stroke="#d9e2ec" stroke-width="1"/>
+  <rect x="350" y="280" width="360" height="36" rx="4" fill="#ffffff" stroke="#d9e2ec" stroke-width="1"/>
+  <rect x="720" y="280" width="420" height="36" rx="4" fill="#ffffff" stroke="#d9e2ec" stroke-width="1"/>
+  <text x="52" y="304" font-family="Segoe UI, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="13" fill="#1f2933" font-weight="bold" text-anchor="start" xml:space="preserve">Sigma</text>
+  <text x="362" y="304" font-family="Segoe UI, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="13" fill="#1f2933" font-weight="normal" text-anchor="start" xml:space="preserve">Leave as is</text>
+  <text x="732" y="304" font-family="Segoe UI, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="13" fill="#1f2933" font-weight="normal" text-anchor="start" xml:space="preserve">build.py Sigma lint, port report</text>
+  <rect x="40" y="320" width="300" height="36" rx="4" fill="#fafbfc" stroke="#d9e2ec" stroke-width="1"/>
+  <rect x="350" y="320" width="360" height="36" rx="4" fill="#fafbfc" stroke="#d9e2ec" stroke-width="1"/>
+  <rect x="720" y="320" width="420" height="36" rx="4" fill="#fafbfc" stroke="#d9e2ec" stroke-width="1"/>
+  <text x="52" y="344" font-family="Segoe UI, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="13" fill="#1f2933" font-weight="bold" text-anchor="start" xml:space="preserve">YARA</text>
+  <text x="362" y="344" font-family="Segoe UI, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="13" fill="#1f2933" font-weight="normal" text-anchor="start" xml:space="preserve">Leave as is</text>
+  <text x="732" y="344" font-family="Segoe UI, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="13" fill="#1f2933" font-weight="normal" text-anchor="start" xml:space="preserve">pytest: compiles, unique names</text>
+  <rect x="40" y="360" width="300" height="36" rx="4" fill="#ffffff" stroke="#d9e2ec" stroke-width="1"/>
+  <rect x="350" y="360" width="360" height="36" rx="4" fill="#ffffff" stroke="#d9e2ec" stroke-width="1"/>
+  <rect x="720" y="360" width="420" height="36" rx="4" fill="#ffffff" stroke="#d9e2ec" stroke-width="1"/>
+  <text x="52" y="384" font-family="Segoe UI, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="13" fill="#1f2933" font-weight="bold" text-anchor="start" xml:space="preserve">Suricata</text>
+  <text x="362" y="384" font-family="Segoe UI, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="13" fill="#1565c0" font-weight="bold" text-anchor="start" xml:space="preserve">SID block + threat name filled</text>
+  <text x="732" y="384" font-family="Segoe UI, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="13" fill="#1f2933" font-weight="normal" text-anchor="start" xml:space="preserve">pytest: SIDs unique, in range</text>
+  <rect x="40" y="400" width="300" height="36" rx="4" fill="#fafbfc" stroke="#d9e2ec" stroke-width="1"/>
+  <rect x="350" y="400" width="360" height="36" rx="4" fill="#fafbfc" stroke="#d9e2ec" stroke-width="1"/>
+  <rect x="720" y="400" width="420" height="36" rx="4" fill="#fafbfc" stroke="#d9e2ec" stroke-width="1"/>
+  <text x="52" y="424" font-family="Segoe UI, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="13" fill="#1f2933" font-weight="bold" text-anchor="start" xml:space="preserve">Velociraptor (optional)</text>
+  <text x="362" y="424" font-family="Segoe UI, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="13" fill="#1565c0" font-weight="bold" text-anchor="start" xml:space="preserve">Delete if you don't need it</text>
+  <text x="732" y="424" font-family="Segoe UI, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="13" fill="#1f2933" font-weight="normal" text-anchor="start" xml:space="preserve">velociraptor artifacts verify</text>
+  <rect x="40" y="440" width="300" height="36" rx="4" fill="#ffffff" stroke="#d9e2ec" stroke-width="1"/>
+  <rect x="350" y="440" width="360" height="36" rx="4" fill="#ffffff" stroke="#d9e2ec" stroke-width="1"/>
+  <rect x="720" y="440" width="420" height="36" rx="4" fill="#ffffff" stroke="#d9e2ec" stroke-width="1"/>
+  <text x="52" y="464" font-family="Segoe UI, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="13" fill="#1f2933" font-weight="bold" text-anchor="start" xml:space="preserve">README</text>
+  <text x="362" y="464" font-family="Segoe UI, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="13" fill="#1f2933" font-weight="normal" text-anchor="start" xml:space="preserve">Leave as is</text>
+  <text x="732" y="464" font-family="Segoe UI, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="13" fill="#1f2933" font-weight="normal" text-anchor="start" xml:space="preserve">G1 review, Visibility line</text>
+  <rect x="40" y="480" width="300" height="36" rx="4" fill="#fafbfc" stroke="#d9e2ec" stroke-width="1"/>
+  <rect x="350" y="480" width="360" height="36" rx="4" fill="#fafbfc" stroke="#d9e2ec" stroke-width="1"/>
+  <rect x="720" y="480" width="420" height="36" rx="4" fill="#fafbfc" stroke="#d9e2ec" stroke-width="1"/>
+  <text x="52" y="504" font-family="Segoe UI, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="13" fill="#1f2933" font-weight="bold" text-anchor="start" xml:space="preserve">Output format</text>
+  <text x="362" y="504" font-family="Segoe UI, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="13" fill="#1f2933" font-weight="normal" text-anchor="start" xml:space="preserve">Leave as is</text>
+  <text x="732" y="504" font-family="Segoe UI, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="13" fill="#1f2933" font-weight="normal" text-anchor="start" xml:space="preserve">You split files on === lines</text>
+  <text x="40" y="550" font-family="Segoe UI, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="12" fill="#52606d" font-weight="normal" text-anchor="start" xml:space="preserve">Blue = filled per threat. Everything else is copied unchanged, because the build, the lint and the tests expect exactly that shape.</text>
+</svg>

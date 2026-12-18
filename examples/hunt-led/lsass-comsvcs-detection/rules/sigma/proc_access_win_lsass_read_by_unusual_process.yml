@@ -1,0 +1,35 @@
+title: LSASS Opened for Memory Read by an Unusual Process
+id: 9a7d2c40-5e61-4f1b-8c0d-7e3a5b6f1c93
+status: experimental
+description: |
+    Sysmon event 10 (ProcessAccess) where something opens lsass.exe with read rights.
+    This is the hunt from the matrix: stack SourceImage by GrantedAccess, then drop the
+    EDR, AV and known management tools. Left as a rule here so the port report shows
+    it: the stack has no process_access log source, so this one stays with the EDR or SIEM.
+references:
+    - https://attack.mitre.org/techniques/T1003/001/
+author: threat-to-hunt-pipeline example
+date: 2026-12-18
+tags:
+    - attack.credential-access
+    - attack.t1003.001
+logsource:
+    category: process_access
+    product: windows
+detection:
+    target_lsass:
+        TargetImage|endswith: '\lsass.exe'
+        GrantedAccess|contains:
+            - '0x1010'
+            - '0x1410'
+            - '0x1fffff'
+    known_callers:
+        SourceImage|startswith:
+            - 'C:\Windows\System32\'
+            - 'C:\Program Files\'
+            - 'C:\ProgramData\Microsoft\Windows Defender\'
+    condition: target_lsass and not known_callers
+falsepositives:
+    - EDR, AV, backup and monitoring agents installed outside the paths above. Add them
+      to known_callers after a baseline run.
+level: medium

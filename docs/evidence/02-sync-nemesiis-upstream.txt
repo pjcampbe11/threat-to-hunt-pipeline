@@ -1,0 +1,5 @@
+  nemesiis: updated sigma/proc_creation_win_nemesiis_autohunt_worm.yml
+exit=0
+Sigma lint failed for nemesiis/proc_creation_win_nemesiis_autohunt_worm.yml:
+  'selection_task_cmd and 1 of selection_task_*' - the wildcard includes selection_task_cmd itself, so the clause is just 'selection_task_cmd'. Rename selection_task_cmd so it does not start with selection_task_.
+exit=1

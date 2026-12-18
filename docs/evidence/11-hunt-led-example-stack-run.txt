@@ -1,0 +1,48 @@
+## sync_packs.py --new lsass-comsvcs-detection
+wrote stack/packs/lsass-comsvcs/pack.yaml (visibility: public) - review title/upstream, then run sync and build
+exit 0
+
+## packs/lsass-comsvcs/pack.yaml (as written by --new)
+id: lsass-comsvcs
+title: lsass-comsvcs-detection
+upstream: https://github.com/<owner>/lsass-comsvcs-detection
+visibility: public
+iocs: []
+sigma:
+- sigma/*.yml
+yara: []
+suricata: []
+artifacts: []
+sync:
+  repo_dir: lsass-comsvcs-detection
+  files:
+    rules/sigma/*.yml: sigma/
+
+## sync
+  lsass-comsvcs: updated sigma/proc_access_win_lsass_read_by_unusual_process.yml
+  lsass-comsvcs: updated sigma/proc_creation_win_lsass_dump_comsvcs.yml
+  lsass-comsvcs: updated sigma/proc_creation_win_lsass_dump_procdump.yml
+exit 0
+
+## build
+packs: 7 public, 0 private built
+sigma: 30 ported, 40 not ported (docs/port-report.md)
+iocs:  125 swept on hosts, 87 not host-checkable
+yara:  9 rules
+artifacts: Custom.AOF.Hunt.yaml, Custom.ARTEXUltra.Triage.yaml, Custom.Stack.BYOVD.yaml, Custom.Stack.IOCSweep.yaml, Custom.Stack.LanDiscovery.yaml, Custom.Stack.MCPTunnel.yaml, Custom.Stack.PS4104.yaml, Custom.Stack.Sigma.yaml, Custom.Stack.WindowsPersistence.yaml, Custom.Stack.Yara.yaml
+suricata generated SIDs end at 9950222
+exit 0
+
+## port report rows for the pack
+| `proc_access_win_lsass_read_by_unusual_process.yml` LSASS Opened for Memory Read by an Unusual Process | not ported | `process_access/windows/*` | No log source defined for process_access/windows/* |
+| `proc_creation_win_lsass_dump_comsvcs.yml` LSASS Dump Through comsvcs.dll MiniDump | ported | `process_creation/windows/*` | Sysmon, or audit Process Creation with command line |
+| `proc_creation_win_lsass_dump_procdump.yml` ProcDump Writing a Full Dump of LSASS | ported | `process_creation/windows/*` | Sysmon, or audit Process Creation with command line |
+
+## rule titles inside Custom.Stack.Sigma.yaml
+366:      title: LSASS Dump Through comsvcs.dll MiniDump
+405:      title: ProcDump Writing a Full Dump of LSASS
+408:      description: 'Sysinternals ProcDump (or a renamed copy, caught by OriginalFileName) with -ma
+410:        (full memory) against lsass. Admins use ProcDump on other processes; lsass is the
+
+## tests (includes: every public pack's Sigma lints clean)
+46 passed, 3 skipped in 2.28s

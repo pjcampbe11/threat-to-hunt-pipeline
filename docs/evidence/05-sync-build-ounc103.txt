@@ -1,0 +1,29 @@
+  o-unc-103: updated iocs.csv
+  o-unc-103: updated sigma/auth0_ounc103_client_credentials_spray.yml
+  o-unc-103: updated sigma/auth0_ounc103_disposable_or_probe_signup.yml
+  o-unc-103: updated sigma/auth0_ounc103_management_secret_read.yml
+  o-unc-103: updated sigma/auth0_ounc103_management_user_or_mfa_change.yml
+  o-unc-103: updated sigma/okta_ounc103_api_token_created.yml
+  o-unc-103: updated sigma/okta_ounc103_disposable_or_probe_signup.yml
+  o-unc-103: updated sigma/okta_ounc103_oauth_client_secret_read.yml
+  o-unc-103: updated sigma/okta_ounc103_oauth_mismatched_redirect_uri.yml
+  o-unc-103: updated sigma/okta_ounc103_oauth_scope_denied.yml
+  o-unc-103: updated sigma/okta_ounc103_privileged_reset.yml
+  o-unc-103: updated sigma/okta_ounc103_rapid_sso_many_apps.yml
+  o-unc-103: updated sigma/okta_ounc103_reported_asn.yml
+  o-unc-103: updated sigma/okta_ounc103_sensitive_app_assignment.yml
+  o-unc-103: updated sigma/okta_ounc103_service_account_session_no_mfa.yml
+  o-unc-103: updated sigma/okta_ounc103_session_os_change.yml
+  o-unc-103: updated sigma/okta_ounc103_unauthorized_app_access_burst.yml
+  o-unc-103: updated sigma/web_ounc103_jwt_alg_none.yml
+  o-unc-103: updated sigma/win_ounc103_mailtm_dns_query.yml
+  o-unc-103: updated yara/ounc103_exposed_identity_secrets.yar
+  o-unc-103: updated suricata/o-unc-103.rules
+exit=0
+packs: 6 public, 0 private built
+sigma: 28 ported, 39 not ported (docs/port-report.md)
+iocs:  125 swept on hosts, 87 not host-checkable
+yara:  9 rules
+artifacts: Custom.AOF.Hunt.yaml, Custom.ARTEXUltra.Triage.yaml, Custom.Stack.BYOVD.yaml, Custom.Stack.IOCSweep.yaml, Custom.Stack.LanDiscovery.yaml, Custom.Stack.MCPTunnel.yaml, Custom.Stack.PS4104.yaml, Custom.Stack.Sigma.yaml, Custom.Stack.WindowsPersistence.yaml, Custom.Stack.Yara.yaml
+suricata generated SIDs end at 9950222
+exit=0

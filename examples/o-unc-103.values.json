@@ -1,0 +1,17 @@
+{
+  "_note": "Illustrative. Rebuilt on 2026-12-18 from the o-unc-103-detection README to show how the fields are filled. Not a record of the exact inputs that produced that repo.",
+  "threat_name": "O-UNC-103",
+  "repo_name": "o-unc-103",
+  "cve_ids": "none",
+  "products": "Okta Workforce Identity and Auth0 tenants. Identity attacks with stolen credentials, tokens and M2M client secrets, not a software flaw.",
+  "earliest_date": "unknown",
+  "advisory_urls": ["https://www.okta.com/blog/threat-intelligence/state-aligned-artex-operator-targets-chipmakers-and-newsmakers/"],
+  "vendor_blog_urls": [
+    "https://www.okta.com/blog/threat-intelligence/ai-agents-prefer-specific-disposable-email-services-during-ident/",
+    "https://www.okta.com/blog/threat-intelligence/agentic-attacks-target/"
+  ],
+  "researcher_urls": [],
+  "visibility": "public",
+  "environment": "Okta System Log and Auth0 tenant logs in Sentinel and Splunk, Sysmon DNS on Windows endpoints, Suricata at the edge",
+  "sid_block": "9103001-9103099"
+}

@@ -1,0 +1,22 @@
+wrote <private-dir>/o-unc-103/pack.yaml (visibility: private) - review title/upstream, then run sync and build
+exit=0
+id: o-unc-103
+title: o-unc-103-detection
+upstream: https://github.com/<owner>/o-unc-103-detection
+visibility: private
+iocs:
+- iocs.csv
+sigma:
+- sigma/*.yml
+yara:
+- yara/*.yar
+suricata:
+- suricata/*.rules
+artifacts: []
+sync:
+  repo_dir: o-unc-103-detection
+  files:
+    iocs/iocs.csv: iocs.csv
+    rules/sigma/*.yml: sigma/
+    rules/yara/*.yar: yara/
+    rules/suricata/*.rules: suricata/

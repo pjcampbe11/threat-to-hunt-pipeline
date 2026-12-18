@@ -1,0 +1,106 @@
+# stack-build.yml
+#
+# REFERENCE ONLY. NOT TESTED. Never run in GitHub Actions. The YAML parses (PyYAML) and the
+# commands are the same ones run by hand in docs/evidence/, but the workflow as a whole has
+# not been exercised. Read docs/azure-automation.md, stage D, before copying it.
+#
+# Copy it into the .github/workflows/ folder of your fork of velociraptor-detection-stack.
+#
+# What it does (gate G2, all automatic)
+#   When a reviewed detection repo changes, it checks that repo out next to the stack, syncs it
+#   into packs/<id>/vendor/ with sync_packs.py, runs build.py (Sigma lint, artifacts, Suricata,
+#   port report), pytest, and opens a PR on the stack with the synced files and the new
+#   port report. A failure stops here and the PR is never opened.
+#
+# What it never does
+#   - publish artifacts or start a hunt. The API certificate (api.config.yaml) is an admin
+#     credential for the Velociraptor server and stays on the stack VM. Publishing and hunting
+#     run there, from the Hybrid Runbook Worker job (azure/runbook/run_hunt.py), after a
+#     person merges this PR.
+#   - scaffold a pack for a repo with no Visibility line. sync_packs.py --new would make it
+#     private (see README, "The Visibility line"). New packs are added by hand the first time.
+#
+# Trigger: the detection repo sends a repository_dispatch after a merge to main, e.g. from a
+# small workflow in that repo, or a person runs it with workflow_dispatch.
+
+name: stack-build
+
+on:
+  workflow_dispatch:
+    inputs:
+      repo:
+        description: "Detection repo, owner/name, e.g. pjcampbe11/o-unc-103-detection"
+        required: true
+      pack:
+        description: "Pack id in packs/, e.g. o-unc-103"
+        required: true
+  repository_dispatch:
+    types: [pack-updated]   # client_payload: {"repo": "owner/name", "pack": "id"}
+
+permissions:
+  contents: write        # push the sync branch
+  pull-requests: write   # open the PR
+
+jobs:
+  sync-build-test:
+    runs-on: ubuntu-24.04
+    env:
+      SRC_REPO: ${{ github.event.inputs.repo || github.event.client_payload.repo }}
+      PACK: ${{ github.event.inputs.pack || github.event.client_payload.pack }}
+    steps:
+      - name: Check out the stack
+        uses: actions/checkout@v7
+        with:
+          path: stack
+
+      - name: Check out the detection repo next to it
+        # sync_packs.py reads repo_dir from pack.yaml relative to --sources, so the detection
+        # repo has to sit in a folder with its own name beside the stack.
+        uses: actions/checkout@v7
+        with:
+          repository: ${{ github.event.inputs.repo || github.event.client_payload.repo }}
+          path: ${{ github.event.inputs.pack || github.event.client_payload.pack }}-src
+
+      - name: Put the detection repo where pack.yaml expects it
+        run: |
+          set -euo pipefail
+          test -f "stack/packs/$PACK/pack.yaml" || { echo "packs/$PACK/pack.yaml not found: add new packs by hand first"; exit 1; }
+          # repo_dir in pack.yaml, e.g. "o-unc-103-detection"
+          REPO_DIR=$(python3 -c 'import sys,yaml; print(yaml.safe_load(open(sys.argv[1]))["sync"]["repo_dir"])' "stack/packs/$PACK/pack.yaml")
+          mv "$PACK-src" "$REPO_DIR"
+          echo "upstream commit: $(git -C "$REPO_DIR" rev-parse --short HEAD)"
+
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+
+      - name: Install the stack's test requirements
+        working-directory: stack
+        run: python -m pip install -r requirements.txt
+
+      - name: Sync, build, test
+        working-directory: stack
+        run: |
+          set -euo pipefail
+          python scripts/sync_packs.py --sources .. --pack "$PACK"   # writes vendor/ and pack.lock
+          python scripts/build.py                                    # exits 1 on Sigma lint failure
+          python -m pytest -q
+          git status --short
+
+      - name: Open a PR on the stack
+        working-directory: stack
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          if git diff --quiet; then echo "nothing changed"; exit 0; fi
+          BRANCH="sync/$PACK-${{ github.run_id }}"
+          git config user.name  "stack-sync bot"
+          git config user.email "actions@users.noreply.github.com"
+          git switch -c "$BRANCH"
+          git add -A packs/ artifacts/ suricata/ docs/port-report.md
+          git commit -m "Sync $PACK from $SRC_REPO"
+          git push origin "$BRANCH"
+          gh pr create --base main --head "$BRANCH" \
+            --title "Sync $PACK from $SRC_REPO" \
+            --body "Lint, build and pytest passed in run ${{ github.run_id }}. Read the port-report diff before merging. Merging does not publish or hunt; the Hybrid Runbook Worker job does that, canary first."

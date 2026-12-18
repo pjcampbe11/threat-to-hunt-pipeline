@@ -1,0 +1,140 @@
+# generate-detection-repo.yml
+#
+# REFERENCE ONLY. NOT TESTED. Never run in GitHub Actions. The YAML parses (checked with
+# PyYAML) and every script it calls is in this repo and has unit tests, but the workflow as a
+# whole, the Azure sign-in and the model call have not been exercised. Read
+# docs/azure-automation.md, stage B, before copying it.
+#
+# It lives in azure/github-actions/ and NOT in .github/workflows/ on purpose, so it never runs
+# by accident in this guide repo. Copy it into the .github/workflows/ folder of an intake repo
+# (a private repo whose only job is to hold drafts) to use it.
+#
+# What it does
+#   1. takes a values file (the JSON that scripts/fill_prompt.py reads) that a person or the
+#      intake Logic App committed under intake/
+#   2. fills the stack's generator prompt with it
+#   3. sends the prompt to a model (Azure OpenAI here, signed in with OpenID Connect, so there
+#      is no API key stored in GitHub)
+#   4. splits the answer into files with scripts/split_output.py
+#   5. opens a DRAFT pull request with the files under drafts/<repo-name>-detection/
+#
+# What it never does
+#   - publish a repo, push to the stack, or start a hunt. The draft PR is gate G1: a person
+#     reads every rule and every IOC source before anything leaves this repo.
+#
+# Known gap: a plain chat completion has no web access, and the prompt assumes a model that
+# can read the advisory URLs. Without the source text the honest answer is a near-empty
+# IOC file. Either use a deployment that has a web search tool, or paste the advisory text
+# into the values file's "environment" notes, or run the prompt by hand in a web-enabled chat
+# when quality matters more than speed.
+#
+# Setup (one time, see docs/azure-automation.md for the why):
+#   - Entra app or user-assigned managed identity with a federated credential for this repo,
+#     subject repo:<owner>/<intake-repo>:environment:generate
+#   - that identity gets the role your Azure OpenAI / Foundry resource expects for calling a
+#     model (Foundry User in current docs; Cognitive Services OpenAI User on classic resources)
+#   - repository variables AZURE_CLIENT_ID, AZURE_TENANT_ID, AZURE_SUBSCRIPTION_ID,
+#     AOAI_ENDPOINT (https://<resource>.openai.azure.com) and AOAI_DEPLOYMENT
+#   - Settings > Actions > General > "Allow GitHub Actions to create and approve pull requests"
+#     must be on, or the last step fails with a permissions error
+
+name: generate-detection-repo
+
+on:
+  workflow_dispatch:
+    inputs:
+      values_file:
+        description: "Values file committed in this repo, e.g. intake/acme-rce.values.json"
+        required: true
+  # The intake Logic App can start the same job with a repository_dispatch event:
+  #   POST https://api.github.com/repos/<owner>/<intake-repo>/dispatches
+  #   {"event_type": "new-threat", "client_payload": {"values_file": "intake/acme-rce.values.json"}}
+  repository_dispatch:
+    types: [new-threat]
+
+permissions:
+  contents: write        # push the drafts branch
+  pull-requests: write   # open the draft PR
+  id-token: write        # lets azure/login ask GitHub for an OIDC token; grants nothing in Azure by itself
+
+concurrency:
+  group: generate-${{ github.event.inputs.values_file || github.event.client_payload.values_file }}
+  cancel-in-progress: false
+
+jobs:
+  draft:
+    runs-on: ubuntu-24.04
+    environment: generate   # the federated credential's subject names this environment
+    env:
+      VALUES_FILE: ${{ github.event.inputs.values_file || github.event.client_payload.values_file }}
+    steps:
+      - name: Check out the intake repo
+        uses: actions/checkout@v7
+
+      - name: Check out the stack (for the prompt and nothing else)
+        uses: actions/checkout@v7
+        with:
+          repository: pjcampbe11/velociraptor-detection-stack
+          path: stack
+
+      - name: Fill the prompt
+        # fill_prompt.py exits 1 if a value is missing or a {{placeholder}} is left, so a
+        # half-filled prompt never reaches the model.
+        run: |
+          test -f "$VALUES_FILE" || { echo "no such values file: $VALUES_FILE"; exit 1; }
+          python3 scripts/fill_prompt.py \
+            --prompt stack/prompts/detection-repo-generator.md \
+            --values "$VALUES_FILE" --out filled-prompt.txt
+          echo "REPO_NAME=$(python3 -c 'import json,sys; print(json.load(open(sys.argv[1]))["repo_name"])' "$VALUES_FILE")-detection" >> "$GITHUB_ENV"
+
+      - name: Sign in to Azure with OpenID Connect
+        uses: azure/login@v2
+        with:
+          client-id: ${{ vars.AZURE_CLIENT_ID }}
+          tenant-id: ${{ vars.AZURE_TENANT_ID }}
+          subscription-id: ${{ vars.AZURE_SUBSCRIPTION_ID }}
+
+      - name: Ask the model for a draft
+        env:
+          AOAI_ENDPOINT: ${{ vars.AOAI_ENDPOINT }}
+          AOAI_DEPLOYMENT: ${{ vars.AOAI_DEPLOYMENT }}
+        run: |
+          # Token for the v1 API. Current Foundry docs use the https://ai.azure.com resource;
+          # classic Azure OpenAI resources use https://cognitiveservices.azure.com instead.
+          TOKEN=$(az account get-access-token --resource https://ai.azure.com --query accessToken -o tsv)
+          echo "::add-mask::$TOKEN"
+          # Build the request with Python so the prompt is JSON-escaped correctly.
+          python3 - <<'PY'
+          import json, os
+          prompt = open("filled-prompt.txt", encoding="utf-8").read()
+          body = {"model": os.environ["AOAI_DEPLOYMENT"],
+                  "messages": [{"role": "user", "content": prompt}]}
+          json.dump(body, open("request.json", "w", encoding="utf-8"))
+          PY
+          curl --fail-with-body -sS -X POST "$AOAI_ENDPOINT/openai/v1/chat/completions" \
+            -H "Content-Type: application/json" \
+            -H "Authorization: Bearer $TOKEN" \
+            --data @request.json -o response.json
+          python3 -c 'import json; r=json.load(open("response.json")); open("draft.txt","w",encoding="utf-8").write(r["choices"][0]["message"]["content"])'
+          wc -l draft.txt
+
+      - name: Split the draft into files
+        # Refuses absolute paths, "..", backslashes and anything outside the repo contract
+        # (README, LICENSE, CHANGELOG, iocs/, rules/, queries/, velociraptor/, docs/, tests/fixtures/).
+        # A model can't sneak a workflow file into the PR this way.
+        run: python3 scripts/split_output.py draft.txt --out "drafts/$REPO_NAME"
+
+      - name: Open a draft pull request
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          BRANCH="draft/$REPO_NAME-${{ github.run_id }}"
+          git config user.name  "detection-drafts bot"
+          git config user.email "actions@users.noreply.github.com"
+          git switch -c "$BRANCH"
+          git add "drafts/$REPO_NAME"
+          git commit -m "Draft $REPO_NAME from $VALUES_FILE (model output, unreviewed)"
+          git push origin "$BRANCH"
+          gh pr create --draft --base main --head "$BRANCH" \
+            --title "Draft: $REPO_NAME (unreviewed model output)" \
+            --body "Generated from \`$VALUES_FILE\` by run ${{ github.run_id }}. Review it with docs/review-checklist.md (gate G1) before marking it ready. Nothing here has been linted, tested or hunted yet."

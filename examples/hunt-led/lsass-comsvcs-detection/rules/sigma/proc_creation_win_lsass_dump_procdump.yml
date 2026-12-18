@@ -1,0 +1,31 @@
+title: ProcDump Writing a Full Dump of LSASS
+id: 0f4b8d55-8a2e-4c3c-b6e2-91d7c5a3e402
+status: experimental
+description: |
+    Sysinternals ProcDump (or a renamed copy, caught by OriginalFileName) with -ma
+    (full memory) against lsass. Admins use ProcDump on other processes; lsass is the
+    part that matters.
+references:
+    - https://attack.mitre.org/techniques/T1003/001/
+author: threat-to-hunt-pipeline example
+date: 2026-12-18
+tags:
+    - attack.credential-access
+    - attack.t1003.001
+logsource:
+    category: process_creation
+    product: windows
+detection:
+    procdump:
+        - Image|endswith:
+            - '\procdump.exe'
+            - '\procdump64.exe'
+        - OriginalFileName: 'procdump'
+    full_dump_of_lsass:
+        CommandLine|contains|all:
+            - ' -ma '
+            - 'lsass'
+    condition: procdump and full_dump_of_lsass
+falsepositives:
+    - Support staff collecting a crash dump of lsass at a vendor's request (rare; ask).
+level: high

@@ -1,0 +1,2 @@
+pack 'o-unc-103' is private: pass --private-dir (or set STACK_PRIVATE_DIR)
+exit=1

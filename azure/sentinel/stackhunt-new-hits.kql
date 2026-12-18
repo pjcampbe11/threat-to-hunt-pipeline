@@ -1,0 +1,21 @@
+// stackhunt-new-hits.kql
+//
+// REFERENCE ONLY. NOT VALIDATED against a workspace: StackHunt_CL does not exist until the
+// DCR in azure/monitor/dcr.json is deployed and results_to_sentinel.py has sent rows.
+//
+// Use: a Sentinel scheduled analytics rule that runs every hour over the last hour.
+// One alert per host per pack, so a 40-row IOC sweep on one server is one incident, not 40.
+// Entity mapping: Host -> Hostname. Custom details: Pack, Indicators, Artifacts, HuntId.
+// The automation rule in docs/azure-automation.md (stage G) keys on the Pack custom detail.
+StackHunt_CL
+| where TimeGenerated > ago(1h)
+| where isnotempty(Hostname)
+// Canary results land here too. That's on purpose: the person reviewing the canary (gate G3)
+// reads them in the same place the SOC will read the fleet results.
+| summarize Rows = count(),
+            Indicators = make_set(Indicator, 20),
+            Artifacts = make_set(Artifact, 10),
+            HuntId = take_any(HuntId),
+            FirstSeen = min(TimeGenerated)
+    by Hostname, Pack, ClientId
+| order by Rows desc

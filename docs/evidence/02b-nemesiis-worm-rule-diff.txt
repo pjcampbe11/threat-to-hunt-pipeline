@@ -1,0 +1,20 @@
+--- stack packs/nemesiis/vendor/sigma/proc_creation_win_nemesiis_autohunt_worm.yml (fixed)
++++ nemesiis-detection rules/sigma/proc_creation_win_nemesiis_autohunt_worm.yml (upstream)
+@@ -41,7 +41,7 @@
+               - '\Users\Public\Update\'
+               - '\Users\Public\Music\Windows\'
+         - Image|endswith: '\Windows\Fonts\iisadmin.exe'
+-    schtasks_create:
++    selection_task_cmd:
+         Image|endswith: '\schtasks.exe'
+         CommandLine|contains: '/create'
+     selection_task_name:
+@@ -54,7 +54,7 @@
+             - 'zhzy999.net'
+             - 'trustx.cc'
+             - 'tustx.cc'
+-    condition: selection_hash or selection_name or selection_path or (schtasks_create and 1 of selection_task_*) or selection_c2
++    condition: selection_hash or selection_name or selection_path or (selection_task_cmd and 1 of selection_task_*) or selection_c2
+ falsepositives:
+     - Software that installs itself under C:\Users\Public\Update\ (rare; check signer)
+ level: high

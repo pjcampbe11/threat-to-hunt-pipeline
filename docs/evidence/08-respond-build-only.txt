@@ -1,0 +1,22 @@
+
+=== 1-2. using existing pack 'o-unc-103' (no repo sync)
+
+=== 3. build
+  $ python scripts/build.py
+packs: 6 public, 0 private built
+sigma: 28 ported, 39 not ported (docs/port-report.md)
+iocs:  125 swept on hosts, 87 not host-checkable
+yara:  9 rules
+artifacts: Custom.AOF.Hunt.yaml, Custom.ARTEXUltra.Triage.yaml, Custom.Stack.BYOVD.yaml, Custom.Stack.IOCSweep.yaml, Custom.Stack.LanDiscovery.yaml, Custom.Stack.MCPTunnel.yaml, Custom.Stack.PS4104.yaml, Custom.Stack.Sigma.yaml, Custom.Stack.WindowsPersistence.yaml, Custom.Stack.Yara.yaml
+suricata generated SIDs end at 9950222
+
+=== 4. test
+  $ python -m pytest -q tests
+....................s......................ss...                         [100%]
+45 passed, 3 skipped in 2.12s
+
+=== 5. verify
+  velociraptor binary not found here - skipped (CI and Install-DetectionStack.ps1 verify too)
+
+Build ready in artifacts/build. Publish with:
+  python scripts/stack.py --api api.config.yaml publish artifacts/build

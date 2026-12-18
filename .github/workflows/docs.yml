@@ -1,0 +1,37 @@
+# CI for this guide repo. Standard library only, so there is nothing to install.
+#   1. unit tests for the scripts and the Azure reference code
+#   2. the SVG diagrams match scripts/build_diagrams.py (nobody hand-edits them)
+#   3. every relative link, image and #anchor in the Markdown resolves
+#   4. no private marker (company or people names) appears anywhere in the repo. The list
+#      lives in the LEAK_MARKERS repository secret, one marker per line or comma-separated,
+#      so the names themselves are never committed. With no secret set the step passes and
+#      says nothing was checked.
+# External URLs are not checked here (rate limits make that flaky); run
+# `python3 scripts/check_docs.py --external` by hand instead.
+name: docs
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+      - name: unit tests
+        run: python -m unittest discover -s tests -v
+      - name: diagrams are up to date
+        run: python scripts/build_diagrams.py --check
+      - name: links resolve
+        run: python scripts/check_docs.py
+      - name: no private markers
+        env:
+          LEAK_MARKERS: ${{ secrets.LEAK_MARKERS }}
+        run: python scripts/check_leaks.py

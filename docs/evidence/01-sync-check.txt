@@ -1,0 +1,6 @@
+  aof: upstream folder ../aof-detection-engineering not found - skipped
+  artex-ultra: upstream folder ../artex-ultra-detection not found - skipped
+  asaftd: upstream folder ../asaftd-vpn-detection not found - skipped
+  mcp-tunnels: upstream folder ../mcp-tunnels not found - skipped
+  nemesiis: STALE sigma/proc_creation_win_nemesiis_autohunt_worm.yml
+exit=1

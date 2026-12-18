@@ -1,0 +1,10 @@
+__pycache__/
+*.pyc
+# model output and filled prompts made while trying the tools
+draft.txt
+filled-prompt.txt
+request.json
+response.json
+
+# Private list of names the leak check looks for (never committed)
+.leak-markers

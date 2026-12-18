@@ -1,0 +1,14 @@
+{
+  "_note": "Hunt-led input. There is no single advisory here: the row comes from the hunt matrix in docs/hunt-intake.md (T1003.001). The URLs are the technique and tool references a generator should start from.",
+  "threat_name": "LSASS Memory Dump (T1003.001)",
+  "repo_name": "lsass-dump",
+  "cve_ids": "none",
+  "products": "Windows 10/11 and Windows Server 2016-2025 (lsass.exe). Techniques: comsvcs.dll MiniDump through rundll32, Sysinternals ProcDump -ma, direct handle reads of lsass memory.",
+  "earliest_date": "unknown",
+  "advisory_urls": ["https://attack.mitre.org/techniques/T1003/001/"],
+  "vendor_blog_urls": ["https://learn.microsoft.com/en-us/windows-server/security/credentials-protection-and-management/configuring-additional-lsa-protection"],
+  "researcher_urls": [],
+  "visibility": "public",
+  "environment": "Typical Sentinel + Defender XDR enterprise with CrowdStrike Falcon on endpoints, Sysmon on servers (event 10 on), 4688 with command line on workstations",
+  "sid_block": "9301001-9301099"
+}

@@ -1,0 +1,38 @@
+{
+  "location": "<same region as the Log Analytics workspace>",
+  "kind": "Direct",
+  "properties": {
+    "streamDeclarations": {
+      "Custom-StackHunt": {
+        "columns": [
+          { "name": "TimeGenerated", "type": "datetime" },
+          { "name": "HuntId", "type": "string" },
+          { "name": "Artifact", "type": "string" },
+          { "name": "Source", "type": "string" },
+          { "name": "Pack", "type": "string" },
+          { "name": "Indicator", "type": "string" },
+          { "name": "Context", "type": "string" },
+          { "name": "ClientId", "type": "string" },
+          { "name": "Hostname", "type": "string" },
+          { "name": "RawRow", "type": "dynamic" }
+        ]
+      }
+    },
+    "destinations": {
+      "logAnalytics": [
+        {
+          "workspaceResourceId": "/subscriptions/<subscription-id>/resourceGroups/<workspace-rg>/providers/Microsoft.OperationalInsights/workspaces/<workspace-name>",
+          "name": "SentinelWorkspace"
+        }
+      ]
+    },
+    "dataFlows": [
+      {
+        "streams": [ "Custom-StackHunt" ],
+        "destinations": [ "SentinelWorkspace" ],
+        "transformKql": "source",
+        "outputStream": "Custom-StackHunt_CL"
+      }
+    ]
+  }
+}

@@ -1,0 +1,35 @@
+title: LSASS Dump Through comsvcs.dll MiniDump
+id: 6c1f9e1e-3b0a-4e57-9a43-2d1b8f0c7a11
+status: experimental
+description: |
+    rundll32 calling the MiniDump export of comsvcs.dll. The usual form is
+    "rundll32 C:\Windows\System32\comsvcs.dll, MiniDump <lsass pid> <out.dmp> full".
+    The export can also be called by ordinal (#24), so both are covered.
+    Built-in, signed and short, which is why it shows up in so many intrusions.
+references:
+    - https://attack.mitre.org/techniques/T1003/001/
+author: threat-to-hunt-pipeline example
+date: 2026-12-18
+tags:
+    - attack.credential-access
+    - attack.t1003.001
+logsource:
+    category: process_creation
+    product: windows
+detection:
+    # Three separate blocks joined with "and". No "1 of x_*" wildcard here, so
+    # no block can satisfy a wildcard that also names itself.
+    rundll32:
+        - Image|endswith: '\rundll32.exe'
+        - OriginalFileName: 'RUNDLL32.EXE'
+    comsvcs:
+        CommandLine|contains: 'comsvcs'
+    dump_export:
+        CommandLine|contains:
+            - 'MiniDump'
+            - '#24'
+            - '#+24'
+    condition: rundll32 and comsvcs and dump_export
+falsepositives:
+    - None known. Legitimate software has no reason to call this export.
+level: high

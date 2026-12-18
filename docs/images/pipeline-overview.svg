@@ -1,0 +1,88 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1180" height="640" viewBox="0 0 1180 640" role="img" aria-label="Threat to hunt pipeline overview">
+  <title>Threat to hunt pipeline overview</title>
+  <rect x="0" y="0" width="1180" height="640" fill="#ffffff"/>
+  <text x="24" y="34" font-family="Segoe UI, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="20" fill="#1f2933" font-weight="bold" text-anchor="start" xml:space="preserve">From a new threat to hunt results</text>
+  <text x="24" y="56" font-family="Segoe UI, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="13" fill="#52606d" font-weight="normal" text-anchor="start" xml:space="preserve">Numbers match the stage table in the README. G1-G3 are the places a person has to look before anything moves on.</text>
+  <rect x="40" y="86" width="330" height="128" rx="8" fill="#fdecea" stroke="#c62828" stroke-width="1.5"/>
+  <text x="52" y="108" font-family="Segoe UI, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="14" fill="#1f2933" font-weight="bold" text-anchor="start" xml:space="preserve">Threat identified</text>
+  <text x="52" y="128" font-family="Segoe UI, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="12" fill="#1f2933" font-weight="normal" text-anchor="start" xml:space="preserve">Advisory, CVE, vendor blog,</text>
+  <text x="52" y="146" font-family="Segoe UI, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="12" fill="#1f2933" font-weight="normal" text-anchor="start" xml:space="preserve">researcher write-up or your</text>
+  <text x="52" y="164" font-family="Segoe UI, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="12" fill="#1f2933" font-weight="normal" text-anchor="start" xml:space="preserve">own incident notes</text>
+  <circle cx="350" cy="106" r="12" fill="#c62828"/>
+  <text x="350" y="110.5" font-family="Segoe UI, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="12" fill="#ffffff" font-weight="bold" text-anchor="middle">1</text>
+  <rect x="425" y="86" width="330" height="128" rx="8" fill="#e8f0fb" stroke="#1565c0" stroke-width="1.5"/>
+  <text x="437" y="108" font-family="Segoe UI, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="14" fill="#1f2933" font-weight="bold" text-anchor="start" xml:space="preserve">Fill in the generator prompt</text>
+  <text x="437" y="128" font-family="Segoe UI, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="12" fill="#1f2933" font-weight="normal" text-anchor="start" xml:space="preserve">Threat name, CVEs, sources,</text>
+  <text x="437" y="146" font-family="Segoe UI, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="12" fill="#1f2933" font-weight="normal" text-anchor="start" xml:space="preserve">visibility, SID block</text>
+  <text x="437" y="164" font-family="Consolas, Menlo, DejaVu Sans Mono, monospace" font-size="12" fill="#52606d" font-weight="normal" text-anchor="start" xml:space="preserve">prompts/detection-repo-generator.md</text>
+  <circle cx="735" cy="106" r="12" fill="#1565c0"/>
+  <text x="735" y="110.5" font-family="Segoe UI, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="12" fill="#ffffff" font-weight="bold" text-anchor="middle">2</text>
+  <rect x="810" y="86" width="330" height="128" rx="8" fill="#f5f7fa" stroke="#c62828" stroke-width="1.5"/>
+  <text x="822" y="108" font-family="Segoe UI, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="14" fill="#1f2933" font-weight="bold" text-anchor="start" xml:space="preserve">Model drafts the repo</text>
+  <text x="822" y="128" font-family="Segoe UI, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="12" fill="#1f2933" font-weight="normal" text-anchor="start" xml:space="preserve">Every file in full, each one</text>
+  <text x="822" y="146" font-family="Segoe UI, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="12" fill="#1f2933" font-weight="normal" text-anchor="start" xml:space="preserve">starting with a path line</text>
+  <text x="822" y="164" font-family="Consolas, Menlo, DejaVu Sans Mono, monospace" font-size="12" fill="#52606d" font-weight="normal" text-anchor="start" xml:space="preserve">=== rules/sigma/x.yml ===</text>
+  <circle cx="1120" cy="106" r="12" fill="#c62828"/>
+  <text x="1120" y="110.5" font-family="Segoe UI, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="12" fill="#ffffff" font-weight="bold" text-anchor="middle">3</text>
+  <rect x="40" y="262" width="330" height="128" rx="8" fill="#fff3e0" stroke="#e65100" stroke-width="1.5"/>
+  <text x="52" y="284" font-family="Segoe UI, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="14" fill="#1f2933" font-weight="bold" text-anchor="start" xml:space="preserve">Review the draft (G1)</text>
+  <text x="52" y="304" font-family="Segoe UI, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="12" fill="#1f2933" font-weight="normal" text-anchor="start" xml:space="preserve">Every IOC has a source URL,</text>
+  <text x="52" y="322" font-family="Segoe UI, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="12" fill="#1f2933" font-weight="normal" text-anchor="start" xml:space="preserve">every rule has a reason,</text>
+  <text x="52" y="340" font-family="Segoe UI, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="12" fill="#1f2933" font-weight="normal" text-anchor="start" xml:space="preserve">nothing invented</text>
+  <circle cx="350" cy="282" r="12" fill="#e65100"/>
+  <text x="350" y="286.5" font-family="Segoe UI, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="12" fill="#ffffff" font-weight="bold" text-anchor="middle">4</text>
+  <rect x="425" y="262" width="330" height="128" rx="8" fill="#e8f0fb" stroke="#1565c0" stroke-width="1.5"/>
+  <text x="437" y="284" font-family="Segoe UI, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="14" fill="#1f2933" font-weight="bold" text-anchor="start" xml:space="preserve">Commit &lt;threat&gt;-detection</text>
+  <text x="437" y="304" font-family="Segoe UI, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="12" fill="#1f2933" font-weight="normal" text-anchor="start" xml:space="preserve">Repo contract layout:</text>
+  <text x="437" y="322" font-family="Segoe UI, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="12" fill="#1f2933" font-weight="normal" text-anchor="start" xml:space="preserve">README Visibility line,</text>
+  <text x="437" y="340" font-family="Segoe UI, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="12" fill="#1f2933" font-weight="normal" text-anchor="start" xml:space="preserve">iocs/ rules/ velociraptor/</text>
+  <circle cx="735" cy="282" r="12" fill="#1565c0"/>
+  <text x="735" y="286.5" font-family="Segoe UI, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="12" fill="#ffffff" font-weight="bold" text-anchor="middle">5</text>
+  <rect x="810" y="262" width="330" height="128" rx="8" fill="#e8f0fb" stroke="#1565c0" stroke-width="1.5"/>
+  <text x="822" y="284" font-family="Segoe UI, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="14" fill="#1f2933" font-weight="bold" text-anchor="start" xml:space="preserve">Make it a pack</text>
+  <text x="822" y="304" font-family="Segoe UI, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="12" fill="#1f2933" font-weight="normal" text-anchor="start" xml:space="preserve">pack.yaml maps repo files into</text>
+  <text x="822" y="322" font-family="Segoe UI, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="12" fill="#1f2933" font-weight="normal" text-anchor="start" xml:space="preserve">packs/&lt;id&gt;/vendor + pack.lock</text>
+  <text x="822" y="340" font-family="Consolas, Menlo, DejaVu Sans Mono, monospace" font-size="12" fill="#52606d" font-weight="normal" text-anchor="start" xml:space="preserve">sync_packs.py --new / --pack</text>
+  <circle cx="1120" cy="282" r="12" fill="#1565c0"/>
+  <text x="1120" y="286.5" font-family="Segoe UI, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="12" fill="#ffffff" font-weight="bold" text-anchor="middle">6</text>
+  <rect x="40" y="438" width="330" height="128" rx="8" fill="#e8f0fb" stroke="#1565c0" stroke-width="1.5"/>
+  <text x="52" y="460" font-family="Segoe UI, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="14" fill="#1f2933" font-weight="bold" text-anchor="start" xml:space="preserve">Build and test (G2)</text>
+  <text x="52" y="480" font-family="Segoe UI, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="12" fill="#1f2933" font-weight="normal" text-anchor="start" xml:space="preserve">Sigma lint, port report,</text>
+  <text x="52" y="498" font-family="Segoe UI, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="12" fill="#1f2933" font-weight="normal" text-anchor="start" xml:space="preserve">pytest, artifacts verify</text>
+  <text x="52" y="516" font-family="Consolas, Menlo, DejaVu Sans Mono, monospace" font-size="12" fill="#52606d" font-weight="normal" text-anchor="start" xml:space="preserve">build.py  respond.py steps 3-5</text>
+  <circle cx="350" cy="458" r="12" fill="#1565c0"/>
+  <text x="350" y="462.5" font-family="Segoe UI, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="12" fill="#ffffff" font-weight="bold" text-anchor="middle">7</text>
+  <rect x="425" y="438" width="330" height="128" rx="8" fill="#fff3e0" stroke="#e65100" stroke-width="1.5"/>
+  <text x="437" y="460" font-family="Segoe UI, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="14" fill="#1f2933" font-weight="bold" text-anchor="start" xml:space="preserve">Publish, canary hunt (G3)</text>
+  <text x="437" y="480" font-family="Segoe UI, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="12" fill="#1f2933" font-weight="normal" text-anchor="start" xml:space="preserve">artifact_set over gRPC, hunt</text>
+  <text x="437" y="498" font-family="Segoe UI, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="12" fill="#1f2933" font-weight="normal" text-anchor="start" xml:space="preserve">the 'canary' label first</text>
+  <text x="437" y="516" font-family="Consolas, Menlo, DejaVu Sans Mono, monospace" font-size="12" fill="#52606d" font-weight="normal" text-anchor="start" xml:space="preserve">respond.py steps 6-8</text>
+  <circle cx="735" cy="458" r="12" fill="#e65100"/>
+  <text x="735" y="462.5" font-family="Segoe UI, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="12" fill="#ffffff" font-weight="bold" text-anchor="middle">8</text>
+  <rect x="810" y="438" width="330" height="128" rx="8" fill="#e8f5e9" stroke="#2e7d32" stroke-width="1.5"/>
+  <text x="822" y="460" font-family="Segoe UI, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="14" fill="#1f2933" font-weight="bold" text-anchor="start" xml:space="preserve">Fleet hunt and results</text>
+  <text x="822" y="480" font-family="Segoe UI, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="12" fill="#1f2933" font-weight="normal" text-anchor="start" xml:space="preserve">--fleet or --cidr after a</text>
+  <text x="822" y="498" font-family="Segoe UI, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="12" fill="#1f2933" font-weight="normal" text-anchor="start" xml:space="preserve">clean canary</text>
+  <text x="822" y="516" font-family="Consolas, Menlo, DejaVu Sans Mono, monospace" font-size="12" fill="#52606d" font-weight="normal" text-anchor="start" xml:space="preserve">results/&lt;HuntId&gt;/*.jsonl</text>
+  <circle cx="1120" cy="458" r="12" fill="#2e7d32"/>
+  <text x="1120" y="462.5" font-family="Segoe UI, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="12" fill="#ffffff" font-weight="bold" text-anchor="middle">9</text>
+  <line x1="372" y1="150.0" x2="421" y2="150.0" stroke="#7b8794" stroke-width="1.8"/>
+  <polygon points="421.0,150.0 412.0,154.5 412.0,145.5" fill="#7b8794"/>
+  <line x1="757" y1="150.0" x2="806" y2="150.0" stroke="#7b8794" stroke-width="1.8"/>
+  <polygon points="806.0,150.0 797.0,154.5 797.0,145.5" fill="#7b8794"/>
+  <line x1="372" y1="326.0" x2="421" y2="326.0" stroke="#7b8794" stroke-width="1.8"/>
+  <polygon points="421.0,326.0 412.0,330.5 412.0,321.5" fill="#7b8794"/>
+  <line x1="757" y1="326.0" x2="806" y2="326.0" stroke="#7b8794" stroke-width="1.8"/>
+  <polygon points="806.0,326.0 797.0,330.5 797.0,321.5" fill="#7b8794"/>
+  <line x1="372" y1="502.0" x2="421" y2="502.0" stroke="#7b8794" stroke-width="1.8"/>
+  <polygon points="421.0,502.0 412.0,506.5 412.0,497.5" fill="#7b8794"/>
+  <line x1="757" y1="502.0" x2="806" y2="502.0" stroke="#7b8794" stroke-width="1.8"/>
+  <polygon points="806.0,502.0 797.0,506.5 797.0,497.5" fill="#7b8794"/>
+  <polyline points="975.0,216 975.0,238.0 205.0,238.0" fill="none" stroke="#7b8794" stroke-width="1.8"/>
+  <line x1="205.0" y1="238.0" x2="205.0" y2="258" stroke="#7b8794" stroke-width="1.8"/>
+  <polygon points="205.0,258.0 200.5,249.0 209.5,249.0" fill="#7b8794"/>
+  <polyline points="975.0,392 975.0,414.0 205.0,414.0" fill="none" stroke="#7b8794" stroke-width="1.8"/>
+  <line x1="205.0" y1="414.0" x2="205.0" y2="434" stroke="#7b8794" stroke-width="1.8"/>
+  <polygon points="205.0,434.0 200.5,425.0 209.5,425.0" fill="#7b8794"/>
+  <text x="40" y="606" font-family="Segoe UI, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="12" fill="#52606d" font-weight="normal" text-anchor="start" xml:space="preserve">A failed gate sends the work back: fix the rule in the detection repo, re-sync, rebuild. Nobody edits vendor/ by hand.</text>
+</svg>

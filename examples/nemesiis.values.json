@@ -1,0 +1,21 @@
+{
+  "_note": "Illustrative. Rebuilt on 2026-12-18 from the nemesiis-detection README to show how the fields are filled. Not a record of the exact inputs that produced that repo.",
+  "threat_name": "NemesIIS",
+  "repo_name": "nemesiis",
+  "cve_ids": "CVE-2026-142748",
+  "products": "Classic ASP.NET (.NET Framework 3.5, 4.6.2, 4.7-4.7.2, 4.8-4.8.1) reached through IIS on Windows 10/11 and Server 2016-2025. Not ASP.NET Core or .NET 5+.",
+  "earliest_date": "2026-12-09",
+  "advisory_urls": ["https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-142748"],
+  "vendor_blog_urls": [
+    "https://www.huntress.com/blog/nemesiis-exploitation-iis-aspnet",
+    "https://unit42.paloaltonetworks.com/nemesiis-cve-2026-142748/",
+    "https://www.crowdstrike.com/en-us/blog/crowdstrike-responds-to-exploitation-nemesiis/"
+  ],
+  "researcher_urls": [
+    "https://www.slcyber.io/research/nemesiis",
+    "https://www.slcyber.io/research/nemesiis-writeup"
+  ],
+  "visibility": "public",
+  "environment": "IIS 10 on Server 2019/2022, Sysmon on some web servers, 4688 with command line elsewhere, IIS W3C logs in the SIEM",
+  "sid_block": "9142001-9142099"
+}

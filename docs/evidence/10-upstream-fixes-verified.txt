@@ -1,0 +1,49 @@
+Re-run of the stack against the patched repos (hidden Visibility comment).
+Patched copies: nemesiis-detection, o-unc-103-detection, velociraptor-detection-stack.
+
+## Before: original nemesiis-detection (main a495e76) vs the stack's vendored copy
+  nemesiis: STALE sigma/proc_creation_win_nemesiis_autohunt_worm.yml
+exit 1
+
+## After: patched nemesiis-detection
+  nemesiis: up to date (15 files)
+exit 0
+
+## Before: --new on original o-unc-103-detection (main 9d8c98d, no Visibility line)
+wrote ../private-orig/o-unc-103/pack.yaml (visibility: private) - review title/upstream, then run sync and build
+exit 0
+
+## After: --new on patched o-unc-103-detection
+wrote stack/packs/o-unc-103/pack.yaml (visibility: public) - review title/upstream, then run sync and build
+exit 0
+  o-unc-103: updated yara/ounc103_exposed_identity_secrets.yar
+  o-unc-103: updated suricata/o-unc-103.rules
+exit 0
+
+## build
+packs: 6 public, 0 private built
+sigma: 28 ported, 39 not ported (docs/port-report.md)
+iocs:  125 swept on hosts, 87 not host-checkable
+yara:  9 rules
+artifacts: Custom.AOF.Hunt.yaml, Custom.ARTEXUltra.Triage.yaml, Custom.Stack.BYOVD.yaml, Custom.Stack.IOCSweep.yaml, Custom.Stack.LanDiscovery.yaml, Custom.Stack.MCPTunnel.yaml, Custom.Stack.PS4104.yaml, Custom.Stack.Sigma.yaml, Custom.Stack.WindowsPersistence.yaml, Custom.Stack.Yara.yaml
+suricata generated SIDs end at 9950222
+exit 0
+
+## port-report reason for Auth0 rules (was: No log source defined for */auth0/auth0)
+4
+0
+
+## stack tests
+46 passed, 3 skipped in 2.18s
+
+## o-unc-103-detection tests (patched)
+FAILED tests/test_scripts.py::test_validate_queries_passes_on_repo - Assertio...
+FAILED tests/test_scripts.py::test_validate_queries_catches_broken_regex - As...
+2 failed, 28 passed, 2 skipped in 0.38s
+(the two validate_queries failures need the 'regex' package from requirements-dev.txt, which is not installed here; they fail the same way on the unpatched repo)
+
+## o-unc-103-detection tests (unpatched, for comparison)
+FAILED tests/test_content.py::test_readme_contract_lines - AssertionError: as...
+FAILED tests/test_scripts.py::test_validate_queries_passes_on_repo - Assertio...
+FAILED tests/test_scripts.py::test_validate_queries_catches_broken_regex - As...
+3 failed, 27 passed, 2 skipped in 0.39s
